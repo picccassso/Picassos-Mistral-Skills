@@ -6,6 +6,7 @@ description: >-
   first, scales cleanup-auditor subagents by size, verifies cross-module refs,
   and asks approval before deleting.
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # Dead-Code & Comment Cleanup (`/cleanup`)

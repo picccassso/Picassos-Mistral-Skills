@@ -6,6 +6,7 @@ description: >-
   usability, hover/focus tooltips, generous spacing, plain copy, and warm
   domain-grounded craft.
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # Clarity-First Frontend Design (`design-skill`)

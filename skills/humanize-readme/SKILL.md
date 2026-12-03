@@ -4,6 +4,8 @@ description: >-
   Rewrite or draft READMEs and documentation so they read like a human developer
   wrote them. Use this skill whenever the user asks to humanize a README, make
   documentation sound less like AI, or write a natural-sounding README.
+disable-model-invocation: true
+user-invocable: true
 ---
 
 # Humanize README & Documentation

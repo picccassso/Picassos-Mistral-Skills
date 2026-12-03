@@ -5,6 +5,7 @@ description: >-
   concrete, jargon-free human language. Load for /ask or "how does X work"
   questions without edits.
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # Plain-English Q&A Mode (`/ask`)

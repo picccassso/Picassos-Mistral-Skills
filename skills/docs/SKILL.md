@@ -6,6 +6,7 @@ description: >-
   coordinates only: shards doc-researcher waves, verifies cross-module links,
   delegates writing to doc-writer, and audits with doc-verifier.
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # Coordinator-Led Verified Documentation (`/docs`)

@@ -6,6 +6,7 @@ description: >-
   questions before drafting a plan, and adds plan-critic + code-reviewer on
   Deep tasks.
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # Tiered Planning Mode (`/plan`)

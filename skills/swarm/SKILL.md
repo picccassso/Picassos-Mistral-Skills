@@ -4,6 +4,7 @@ description: >-
   Coordinate parallel subagents or isolated git worktrees for independent
   slices of work in Mistral Vibe. Load for /swarm or parallelizable tasks.
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # Swarm Coordination (`/swarm`)

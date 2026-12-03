@@ -36,8 +36,8 @@ These custom subagent profiles live in `~/.vibe/agents/` and are invoked automat
 Clone the repo and copy the skills and subagents into your global Mistral Vibe directory (`~/.vibe/`):
 
 ```bash
-git clone https://github.com/picccassso/Picasso-s-Mistral-Skills.git
-cd Picasso-s-Mistral-Skills
+git clone https://github.com/picccassso/Picassos-Mistral-Skills.git
+cd Picassos-Mistral-Skills
 
 mkdir -p ~/.vibe/skills ~/.vibe/agents
 cp -R skills/* ~/.vibe/skills/
@@ -45,6 +45,8 @@ cp agents/*.toml ~/.vibe/agents/
 ```
 
 Then run `/reload` inside an open Vibe session (or open a new session).
+
+All workflow skills set `disable-model-invocation: true`, so Vibe keeps normal everyday chats fast and only runs a skill when you explicitly type its slash command (like `/plan`, `/debug`, `/kickoff`, `/cleanup`, `/docs`, `/ask`, or `/design-skill`).
 
 > **Note about Vibe Desktop's `/` menu:** Typing a bare `/` only previews 2 skills at a time. Keep typing after `/` (like `/plan`, `/kickoff`, `/debug`, `/cleanup`, `/docs`, `/ask`) to fuzzy-search all installed skills.
 

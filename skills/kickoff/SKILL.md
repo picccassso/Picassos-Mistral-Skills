@@ -6,6 +6,7 @@ description: >-
   only v1 without over-engineering, and creates a project AGENTS.md plus green
   walking skeleton (M0).
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # Greenfield Project Kickoff (`/kickoff`)
