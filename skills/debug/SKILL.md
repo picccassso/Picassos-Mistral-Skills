@@ -4,7 +4,7 @@ description: >-
   Root-cause debugging workflow. Load when the user invokes /debug for a bug,
   crash, failing test, regression, or unexpected UI/runtime behavior. Verifies
   runtime environment first, reproduces failing conditions via a 3-rung ladder,
-  challenges assumptions against real code and evidence, traces upstream to
+  challenges assumptions and fail-open/fail-closed defaults, traces upstream to
   origin, prevents shotgun-patching, and verifies the fix.
 user-invocable: true
 disable-model-invocation: true
@@ -19,9 +19,10 @@ disable-model-invocation: true
    - **Treat user labels/hypotheses as leads, not facts:** Verify whether the reported error/label matches the code and screenshot — push back if they contradict.
    - **Read full guards & wrappers:** Never conclude a branch fires from one grep match; read the entire function (including negative/exclusion lists) and enclosing middleware/wrappers.
    - **Eliminate weak hypotheses:** Only rank a hypothesis #1 if it explains **every** observed clue together (scan/write-time AND playback/UI symptoms, exact glyphs, paused vs. skipped).
-4. **Trace upstream & protect guards:**
-   - Test/trace the **failing condition** (missing/unreadable path, bad payload) through the upstream ingestion/write path — proving a healthy input works locally does not verify failure handling.
-   - Before removing or narrowing any error matcher/guard, confirm what legitimate failures depend on it.
+4. **Fix the bug class, not just one example:**
+   - **Question the default (fail-open vs. fail-closed):** When a bug is a *missed case* in a filter, classifier, or validator, weigh false-negative vs. false-positive cost. Don't band-aid a keyword allowlist when flipping the default fixes the whole class — if changing the default shifts policy or existing tests, ask via `ask_user_question` first.
+   - **Trace upstream & protect guards:** Test/trace the **failing condition** (missing/unreadable path, bad payload) through the upstream ingestion/write path — proving a healthy input works locally does not verify failure handling. Before removing or narrowing any error matcher/guard, confirm what legitimate failures depend on it.
+   - **Already-affected data & sibling paths:** If existing records/users may already have been hit by the bug, propose or build a safe dry-run audit/recovery path alongside the forward fix; check sibling inputs (e.g., attachments) and user-facing help/docs describing the rule.
 5. **Speed & circuit breaker:** Batch parallel `read_file`/`grep` calls. Check existing in-app debug UI/logs before proposing temporary logging. Never mask symptoms with empty `catch` / `except: pass`. If a fix fails or shifts the error, **STOP** — undo speculative edits, state what failed/disproved, and spawn a fresh `explore` subagent or ask directly.
 
 ## Workflow
@@ -31,6 +32,7 @@ disable-model-invocation: true
    - **Rung 2 — Minimal command/script** *(CLI/build/DB/race)*: Run a targeted command or `/tmp` reproducer simulating the actual failing condition.
    - **Rung 3 — Evidence & User Repro** *(visual/UI/remote/intermittent)*: Never fake a mocked test or guess. List **2–3 ranked hypotheses** (`file:line`, scored against *all* symptoms) and ask the user via `ask_user_question` for missing env details or existing debug UI/log output before editing.
 3. **Fix & Lock In:**
-   - Apply the minimal root-cause fix (at the true origin and/or boundary; check sibling call sites).
+   - Apply the clean root-cause fix (at the true origin and/or boundary; check sibling call sites, related inputs, and docs/help text).
+   - Self-check your diff for dead or redundant branches (e.g., an `if (...) return false` falling straight into `return false`).
    - Remove temporary debug logs/scripts and add a regression test whenever testable.
    - Run the repro + relevant tests/lint/typecheck and report root cause (`file:line`), fix, and exact before/after results (or manual check if Rung 3).
