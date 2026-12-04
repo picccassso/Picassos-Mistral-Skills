@@ -11,6 +11,7 @@ Mistral Large 4 is a great model for the price, and it works noticeably better w
 - **`/plan` (`Quick` / `Standard` / `Deep`)**: Tiered, interview-first planning workflow in one compact `SKILL.md`. Scouts the codebase read-only, asks clarifying and edge-case questions before drafting a plan, and runs independent `plan-critic` and `code-reviewer` subagents on Deep tasks.
 - **`/kickoff`**: Greenfield project starter. Interviews you on v1 scope, constraints, and future growth seams, checks current stack setup via Context7, and builds a verified walking skeleton (M0) plus a project `AGENTS.md` so you stay lean while keeping modular seams for later.
 - **`/debug`**: Root-cause debugging workflow. Reproduces bugs through a 3-step ladder (failing test, minimal command/script, or evidence-backed user repro for UI bugs), enforces a 2-attempt circuit breaker, and locks in regression tests where testable.
+- **`/audit`**: Fast, fresh-context post-fix audit to break single-agent tunnel vision. Spawns parallel `surface-hunter` and `code-reviewer` subagents on your `git diff` or latest commit to find missed UI/API consumers, verify real production write sites of fields the diff relies on, and catch edge-case or auth-scope bugs.
 - **`/cleanup`**: Complexity-scaled dead-code and noisy-comment cleanup. Runs existing static checks first, shards `cleanup-auditor` subagents by codebase size, checks cross-module references repo-wide, and asks for approval before deleting a single line.
 - **`/docs`**: Coordinator-led documentation workflow built to handle anything from a single module up to 300k+ line codebases. Shards `doc-researcher` subagents systematically, checks cross-module connections directly in code, delegates humanized writing to `doc-writer` subagents, and fact-checks every file with `doc-verifier`.
 - **`/ask`**: Strictly read-only Q&A mode. Inspects the real code (or Context7) first and explains how things work in plain, concrete, jargon-free language.
@@ -20,12 +21,13 @@ Mistral Large 4 is a great model for the price, and it works noticeably better w
 
 ### Subagents (`agents/`)
 
-These custom subagent profiles live in `~/.vibe/agents/` and are invoked automatically by `/plan` (Tier 3), `/cleanup`, and `/docs`:
+These custom subagent profiles live in `~/.vibe/agents/` and are invoked automatically by `/plan` (Tier 3), `/audit`, `/cleanup`, and `/docs`:
 
 | Subagent | Tools | Purpose |
 | :--- | :--- | :--- |
 | `plan-critic` | `read_file`, `grep` | Fresh-context adversarial audit of a draft plan before coding starts |
-| `code-reviewer` | `read_file`, `grep` | Fresh-context audit of a `git diff` against the approved plan and edge-case table |
+| `code-reviewer` | `read_file`, `grep` | Fresh-context audit of a `git diff` against the approved plan, edge cases, external API scopes, and scope creep |
+| `surface-hunter` | `read_file`, `grep` | Hunts across the whole repo for missed downstream UI/API consumers and verifies real production write sites |
 | `cleanup-auditor` | `read_file`, `grep` | Module-level scanner for verified dead code and redundant narrating comments |
 | `doc-researcher` | `read_file`, `grep` | Inspects one assigned subsystem and produces a `file:line`-backed Evidence Sheet |
 | `doc-writer` | `read_file`, `grep`, `write_file`, `edit` | Writes or updates its single assigned Markdown doc in humanized prose |
