@@ -52,6 +52,6 @@ Before finalizing, run a quick hostile-reviewer check on relevant failure modes:
 ---
 
 ## Step 4: Execute Upon Approval
-1. Track milestones with `todo` (for Standard/Deep). Implement cleanly with edge-case tests; run targeted checks at milestones and full verification at the end.
+1. Track milestones with `todo` (for Standard/Deep). Implement cleanly with edge-case tests (never weaken existing tests to make new edits pass); run targeted checks at milestones and full verification including zero-warning lint (e.g., `eslint --max-warnings=0` on modified files) at the end.
 2. **Stop-on-surprise:** If reality contradicts the plan, pause and ask instead of improvising.
 3. **Deep only:** Save `git diff > /tmp/vibe-diff-<slug>.patch`, spawn `code-reviewer` (`config_name="code-reviewer"`) with plan + diff + new file paths, fix real must-fix items, and re-run verification.

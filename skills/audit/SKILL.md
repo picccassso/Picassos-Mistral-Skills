@@ -33,20 +33,12 @@ rest of the codebase.
    Pass `/tmp/vibe-audit.patch` (plus any new file paths and the user's original
    bug/goal if known) to both in parallel:
    - **`surface-hunter` (`config_name="surface-hunter"`):**
-     1. Trace the root-cause write/ingestion site(s) and list **every** table,
-        column, event, or field affected there — then grep the **entire repo**
-        for every other UI surface, query, banner, timeline, feed,
-        notification, or API endpoint reading those same fields that the diff
-        missed.
-     2. For every DB column, config key, or fallback value the diff reads (e.g.,
-        `a || b || c`), grep its **actual production write sites** and flag any
-        mismatch between what production writes and what the diff/tests assume.
+     1. Trace **all** upstream write/creation sites of affected models (both in-app handlers AND background sync/ingestion/webhook jobs) and list **every** table, sibling schema model, column, event, or field affected there — then grep the **entire repo** for every other UI surface, query, banner, timeline, feed, notification, or API endpoint reading those same fields that the diff missed.
+     2. For every DB column, config key, or fallback value the diff reads (e.g., `a || b || c`), grep its **actual production write sites** and flag any mismatch between what production writes and what the diff/tests assume.
    - **`code-reviewer` (`config_name="code-reviewer"`):**
-     Audit the diff for logic bugs, fail-open/fail-closed gaps, caller-side
-     placeholders or sibling signals (e.g., attachments/flags), and tests that
-     mock assumptions instead of testing real production shapes.
+     Audit the diff for logic bugs, fail-open/fail-closed gaps, half-wired props/helpers, over-narrow DB `where` filters covering only one creation mode, weakened existing tests, external API/OAuth scope regressions, and tests that mock assumptions instead of testing real production shapes.
 3. **Synthesize & Ask (`STOP & ASK`):**
-   Present a crisp, deduplicated report citing exact `file:line` evidence:
+   Also run a zero-warning lint check (`eslint --max-warnings=0` or equivalent) on modified files if available, then present a crisp, deduplicated report citing exact `file:line` evidence:
    - **MISSED SURFACES / CONSUMERS**
    - **WRITE-SITE REALITY MISMATCHES**
    - **LOGIC, EDGE-CASE & TEST GAPS**
